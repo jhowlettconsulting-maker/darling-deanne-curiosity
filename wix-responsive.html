@@ -95,8 +95,10 @@
       function report() {
         const phase = collection.dataset.phase;
         const open = ['opening', 'open', 'collapsing'].includes(phase);
-        const height = Math.ceil(collection.getBoundingClientRect().height);
-        const state = JSON.stringify({type:'dd-curiosity-layout', open, height, phase});
+        const rect = collection.getBoundingClientRect();
+        const height = Math.ceil(rect.height);
+        const width = Math.round(rect.width);
+        const state = JSON.stringify({type:'dd-curiosity-layout', open, height, width, phase});
         if (state === previous) return;
         previous = state;
         window.parent.postMessage(JSON.parse(state), '*');
